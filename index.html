@@ -83,6 +83,28 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,
 .info{padding:14px 16px;font-size:14px}
 .info h3{margin:0 0 4px;font-size:18px}
 .info p{margin:0 0 10px;color:var(--mute)}
+.st b{transition:color .3s}
+.st.lo b{color:#ef4444}.st.mid b{color:#f97316}.st.hi b{color:#eab308}.st.ok b{color:#22c55e}
+.st.lo{border-color:#ef444466}.st.mid{border-color:#f9731666}.st.hi{border-color:#eab30866}.st.ok{border-color:#22c55e88}
+.st.pop{animation:pop 1.4s ease-out}
+@keyframes pop{0%{transform:scale(1);box-shadow:0 0 0 0 currentColor}15%{transform:scale(1.12)}35%{transform:scale(.97)}55%{transform:scale(1.04)}100%{transform:scale(1);box-shadow:0 0 0 14px transparent}}
+.learn{margin:0 16px 10px;width:calc(100% - 32px);min-height:44px;font-size:14px}
+.mask{position:fixed;inset:0;z-index:50;background:#0008;display:grid;place-items:center;padding:16px;animation:fade .15s}
+.mask[hidden]{display:none}
+.box{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(560px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #0007;animation:rise .18s ease-out}
+.box h2{margin:0;padding:18px 20px 6px;font-size:20px}
+.box .bd{padding:6px 20px 12px;overflow:auto;color:var(--mute)}
+.box .bd h3{color:var(--ink);font-size:16px;margin:16px 0 4px}
+.box .bd p{margin:0 0 8px}
+.box .bd pre{margin:6px 0 4px;padding:10px 12px;border-radius:8px;background:#1e1e1e;color:#d4d4d4;font:12.5px/1.55 "JetBrains Mono",monospace;overflow:auto}
+.box .bd code{font-family:"JetBrains Mono",monospace;font-size:.92em;color:var(--acc-ink)}
+.box .ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px 18px;border-top:1px solid var(--line)}
+.box .ft .btn{min-height:40px;padding:8px 16px;font-size:14px}
+.btn.warn{background:#ef4444;border-color:#ef4444;color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 30px #0005}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;z-index:55;pointer-events:none;width:100vw;height:100vh}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{transform:translateY(12px);opacity:0}}
 details{margin:0 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:14px}
 details pre{margin:0;padding:12px 14px;max-height:260px;overflow:auto;font:12px/1.5 "JetBrains Mono",monospace;background:#0b0d11;color:#dfe6ee}
@@ -104,7 +126,7 @@ details .btn{margin:10px 14px}
       <label class="tg"><input type="checkbox" id="diff"> Diff</label></span></div>
     <div class="stage"><div class="fit" id="outFit"><div class="sc" id="out"></div><div class="ov" id="ov"></div></div></div>
     <div class="stats">
-      <div class="st"><b id="match">–</b><span>Kemiripan</span></div>
+      <div class="st" id="matchBox"><b id="match">–</b><span>Kemiripan</span></div>
       <div class="st"><b class="stars" id="stars">☆☆☆</b><span id="scoreLbl">Bintang</span></div>
       <div class="st"><b id="best">–</b><span id="bestLbl">Terbaik</span></div>
     </div>
@@ -116,6 +138,7 @@ details .btn{margin:10px 14px}
     <div class="stage"><div class="fit" id="tgtFit"><div class="sc" id="tgt"></div></div></div>
     <div class="cols" id="cols"></div>
     <div class="info"><h3 id="lvName"></h3><p id="lvHint"></p></div>
+    <button class="btn learn" id="learn">Pelajari materi soal ini</button>
     <details id="sol"><summary>Lihat solusi</summary><pre id="solCode"></pre><button class="btn" id="useSol">Salin ke editor</button></details>
   </section>
 </main>
@@ -146,6 +169,9 @@ var CM=(()=>{var Qr=Object.defineProperty;var tp=Object.getOwnPropertyDescriptor
 	}
 }`,{label:"class",detail:"definition",type:"keyword"}),ke('import {${names}} from "${module}"\n${}',{label:"import",detail:"named",type:"keyword"}),ke('import ${name} from "${module}"\n${}',{label:"import",detail:"default",type:"keyword"})],$1=Ud.concat([ke("interface ${name} {\n	${}\n}",{label:"interface",detail:"definition",type:"keyword"}),ke("type ${name} = ${type}",{label:"type",detail:"definition",type:"keyword"}),ke("enum ${name} {\n	${}\n}",{label:"enum",detail:"definition",type:"keyword"})]),Yd=new Ms,Vd=new Set(["Script","Block","FunctionExpression","FunctionDeclaration","ArrowFunction","MethodDeclaration","ForStatement"]);function Xn(n){return(e,t)=>{let i=e.node.getChild("VariableDefinition");return i&&t(i,n),!0}}var C1=["FunctionDeclaration"],Z1={FunctionDeclaration:Xn("function"),ClassDeclaration:Xn("class"),ClassExpression:()=>!0,EnumDeclaration:Xn("constant"),TypeAliasDeclaration:Xn("type"),NamespaceDeclaration:Xn("namespace"),VariableDefinition(n,e){n.matchContext(C1)||e(n,"variable")},TypeDefinition(n,e){e(n,"type")},__proto__:null};function Nd(n,e){let t=Yd.get(e);if(t)return t;let i=[],s=!0;function r(o,l){let a=n.sliceString(o.from,o.to);i.push({label:a,type:l})}return e.cursor(F.IncludeAnonymous).iterate(o=>{if(s)s=!1;else if(o.name){let l=Z1[o.name];if(l&&l(o,r)||Vd.has(o.name))return!1}else if(o.to-o.from>8192){for(let l of Nd(n,o.node))i.push(l);return!1}}),Yd.set(e,i),i}var Id=/^[\w$\xa1-\uffff][\w$\d\xa1-\uffff]*$/,zd=["TemplateString","String","RegExp","LineComment","BlockComment","VariableDefinition","TypeDefinition","Label","PropertyDefinition","PropertyName","PrivatePropertyDefinition","PrivatePropertyName","JSXText","JSXAttributeValue","JSXOpenTag","JSXCloseTag","JSXSelfClosingTag",".","?."];function A1(n){let e=H(n.state).resolveInner(n.pos,-1);if(zd.indexOf(e.name)>-1)return null;let t=e.name=="VariableName"||e.to-e.from<20&&Id.test(n.state.sliceDoc(e.from,e.to));if(!t&&!n.explicit)return null;let i=[];for(let s=e;s;s=s.parent)Vd.has(s.name)&&(i=i.concat(Nd(n.state.doc,s)));return{options:i,from:t?e.from:n.pos,validFor:Id}}var pt=Ds.define({name:"javascript",parser:_d.configure({props:[Ll.add({IfStatement:Is({except:/^\s*({|else\b)/}),TryStatement:Is({except:/^\s*({|catch\b|finally\b)/}),LabeledStatement:Bf,SwitchBody:n=>{let e=n.textAfter,t=/^\s*\}/.test(e),i=/^\s*(case|default)\b/.test(e);return n.baseIndent+(t?0:i?1:2)*n.unit},Block:Df({closing:"}"}),ArrowFunction:n=>n.baseIndent+n.unit,"TemplateString BlockComment":()=>null,"Statement Property":Is({except:/^\s*{/}),JSXElement(n){let e=/^\s*<\//.test(n.textAfter);return n.lineIndent(n.node.from)+(e?0:n.unit)},JSXEscape(n){let e=/\s*\}/.test(n.textAfter);return n.lineIndent(n.node.from)+(e?0:n.unit)},"JSXOpenTag JSXSelfClosingTag"(n){return n.column(n.node.from)+n.unit}}),El.add({"Block ClassBody SwitchBody EnumBody ObjectExpression ArrayExpression ObjectType":_f,BlockComment(n){return{from:n.from+2,to:n.to-2}},JSXElement(n){let e=n.firstChild;if(!e||e.name=="JSXSelfClosingTag")return null;let t=n.lastChild;return{from:e.to,to:t.type.isError?n.to:t.from}},"JSXSelfClosingTag JSXOpenTag"(n){var e;let t=(e=n.firstChild)===null||e===void 0?void 0:e.nextSibling,i=n.lastChild;return!t||t.type.isError?null:{from:t.to,to:i.type.isError?n.to:i.from}}})]}),languageData:{closeBrackets:{brackets:["(","[","{","'",'"',"`"]},commentTokens:{line:"//",block:{open:"/*",close:"*/"}},indentOnInput:/^\s*(?:case |default:|\{|\}|<\/)$/,wordChars:"$"}}),Gd={test:n=>/^JSX/.test(n.name),facet:Xl({commentTokens:{block:{open:"{/*",close:"*/}"}}})},M1=pt.configure({dialect:"ts"},"typescript"),R1=pt.configure({dialect:"jsx",props:[_s.add(n=>n.isTop?[Gd]:void 0)]}),T1=pt.configure({dialect:"jsx ts",props:[_s.add(n=>n.isTop?[Gd]:void 0)]},"typescript"),Fd=n=>({label:n,type:"keyword"}),Hd="break case const continue default delete export extends false finally in instanceof let new return static super switch this throw true typeof var yield".split(" ").map(Fd),X1=Hd.concat(["declare","implements","private","protected","public"].map(Fd));function Kd(n={}){let e=n.jsx?n.typescript?T1:R1:n.typescript?M1:pt,t=n.typescript?$1.concat(X1):Ud.concat(Hd);return new js(e,[pt.data.of({autocomplete:ud(zd,Zn(t))}),pt.data.of({autocomplete:A1}),n.jsx?D1:[]])}function L1(n){for(;;){if(n.name=="JSXOpenTag"||n.name=="JSXSelfClosingTag"||n.name=="JSXFragmentTag")return n;if(n.name=="JSXEscape"||!n.parent)return null;n=n.parent}}function qd(n,e,t=n.length){for(let i=e?.firstChild;i;i=i.nextSibling)if(i.name=="JSXIdentifier"||i.name=="JSXBuiltin"||i.name=="JSXNamespacedName"||i.name=="JSXMemberExpression")return n.sliceString(i.from,Math.min(i.to,t));return""}var E1=typeof navigator=="object"&&/Android\b/.test(navigator.userAgent),D1=$.inputHandler.of((n,e,t,i,s)=>{if((E1?n.composing:n.compositionStarted)||n.state.readOnly||e!=t||i!=">"&&i!="/"||!pt.isActiveAt(n.state,e,-1))return!1;let r=s(),{state:o}=r,l=o.changeByRange(a=>{var h;let{head:c}=a,f=H(o).resolveInner(c-1,-1),u;if(f.name=="JSXStartTag"&&(f=f.parent),!(o.doc.sliceString(c-1,c)!=i||f.name=="JSXAttributeValue"&&f.to>c)){if(i==">"&&f.name=="JSXFragmentTag")return{range:a,changes:{from:c,insert:"</>"}};if(i=="/"&&f.name=="JSXStartCloseTag"){let d=f.parent,p=d.parent;if(p&&d.from==c-2&&((u=qd(o.doc,p.firstChild,c))||((h=p.firstChild)===null||h===void 0?void 0:h.name)=="JSXFragmentTag")){let O=`${u}>`;return{range:x.cursor(c+O.length,-1),changes:{from:c,insert:O}}}}else if(i==">"){let d=L1(f);if(d&&d.name=="JSXOpenTag"&&!/^\/?>|^<\//.test(o.doc.sliceString(c,c+2))&&(u=qd(o.doc,d,c)))return{range:a,changes:{from:c,insert:`</${u}>`}}}}return{range:a}});return l.changes.empty?!1:(n.dispatch([r,o.update(l,{userEvent:"input.complete",scrollIntoView:!0})]),!0)});function j1(n,e=n.state){let t=new Set;for(let{from:i,to:s}of n.visibleRanges){let r=i;for(;r<=s;){let o=e.doc.lineAt(r);t.has(o)||t.add(o),r=o.to+1}}return t}function La(n){let e=n.selection.main.head;return n.doc.lineAt(e)}function Jd(n,e){let t=0;e:for(let i=0;i<n.length;i++)switch(n[i]){case" ":case"\xA0":{t+=1;continue e}case"	":{t+=e-t%e;continue e}case"\r":continue e;default:break e}return t}var kr=v.define({combine(n){return le(n,{highlightActiveBlock:!0,hideFirstIndent:!1,markerType:"fullScope",thickness:1})}}),Ea=class{constructor(e,t,i,s){this.lines=e,this.state=t,this.map=new Map,this.unitWidth=i,this.markerType=s;for(let r of this.lines)this.add(r);this.state.facet(kr).highlightActiveBlock&&this.findAndSetActiveLines()}has(e){return this.map.has(typeof e=="number"?e:e.number)}get(e){let t=this.map.get(typeof e=="number"?e:e.number);if(!t)throw new Error("Line not found in indentation map");return t}set(e,t,i){let s=!e.text.trim().length,r={line:e,col:t,level:i,empty:s};return this.map.set(r.line.number,r),r}add(e){if(this.has(e))return this.get(e);if(!e.length||!e.text.trim().length){if(e.number===1)return this.set(e,0,0);if(e.number===this.state.doc.lines){let o=this.closestNonEmpty(e,-1);return this.set(e,0,o.level)}let s=this.closestNonEmpty(e,-1),r=this.closestNonEmpty(e,1);return s.level>=r.level&&this.markerType!=="codeOnly"?this.set(e,0,s.level):s.empty&&s.level===0&&r.level!==0?this.set(e,0,0):r.level>s.level?this.set(e,0,s.level+1):this.set(e,0,r.level)}let t=Jd(e.text,this.state.tabSize),i=Math.floor(t/this.unitWidth);return this.set(e,t,i)}closestNonEmpty(e,t){let i=e.number+t;for(;t===-1?i>=1:i<=this.state.doc.lines;){if(this.has(i)){let o=this.get(i);if(!o.empty)return o}let r=this.state.doc.line(i);if(r.text.trim().length){let o=Jd(r.text,this.state.tabSize),l=Math.floor(o/this.unitWidth);return this.set(r,o,l)}i+=t}let s=this.state.doc.line(t===-1?1:this.state.doc.lines);return this.set(s,0,0)}findAndSetActiveLines(){let e=La(this.state);if(!this.has(e))return;let t=this.get(e);if(this.has(t.line.number+1)){let r=this.get(t.line.number+1);r.level>t.level&&(t=r)}if(this.has(t.line.number-1)){let r=this.get(t.line.number-1);r.level>t.level&&(t=r)}if(t.level===0)return;t.active=t.level;let i,s;for(i=t.line.number;i>1;i--){if(!this.has(i-1))continue;let r=this.get(i-1);if(r.level<t.level)break;r.active=t.level}for(s=t.line.number;s<this.state.doc.lines;s++){if(!this.has(s+1))continue;let r=this.get(s+1);if(r.level<t.level)break;r.active=t.level}}};function B1(n){let e={light:"#F0F1F2",dark:"#2B3245",activeLight:"#E4E5E6",activeDark:"#3C445C"},t=e;return n&&(t=Object.assign(Object.assign({},e),n)),$.baseTheme({"&light":{"--indent-marker-bg-color":t.light,"--indent-marker-active-bg-color":t.activeLight},"&dark":{"--indent-marker-bg-color":t.dark,"--indent-marker-active-bg-color":t.activeDark},".cm-line":{position:"relative"},".cm-indent-markers::before":{content:'""',position:"absolute",top:0,left:"2px",right:0,bottom:0,background:"var(--indent-markers)",pointerEvents:"none",zIndex:"-1"}})}function wr(n,e,t,i,s){return`${`repeating-linear-gradient(to right, var(${n}) 0 ${e}px, transparent ${e}px ${t}ch)`} ${i*t}.5ch/calc(${t*s}ch - 1px) no-repeat`}function W1(n,e,t,i,s){let{level:r,active:o}=n;if(s=s??i,t&&r===0)return[];let l=t?1:0,a=[];if(o!==void 0){let h=o-l-1;h>0&&a.push(wr("--indent-marker-bg-color",i,e,l,h)),a.push(wr("--indent-marker-active-bg-color",s,e,o-1,1)),o!==r&&a.push(wr("--indent-marker-bg-color",i,e,o,r-o))}else a.push(wr("--indent-marker-bg-color",i,e,l,r-l));return a.join(",")}var Da=class{constructor(e){this.view=e,this.unitWidth=Ct(e.state),this.currentLineNumber=La(e.state).number,this.generate(e.state)}update(e){let t=Ct(e.state),i=t!==this.unitWidth;i&&(this.unitWidth=t);let s=La(e.state).number,r=s!==this.currentLineNumber;this.currentLineNumber=s;let o=e.state.facet(kr).highlightActiveBlock&&r;(e.docChanged||e.viewportChanged||i||o)&&this.generate(e.state)}generate(e){let t=new oe,i=j1(this.view,e),{hideFirstIndent:s,markerType:r,thickness:o,activeThickness:l}=e.facet(kr),a=new Ea(i,e,this.unitWidth,r);for(let h of i){let c=a.get(h.number);if(!c?.level)continue;let f=W1(c,this.unitWidth,s,o,l);t.add(h.from,h.from,A.line({class:"cm-indent-markers",attributes:{style:`--indent-markers: ${f}`}}))}this.decorations=t.finish()}};function ep(n={}){return[kr.of(n),B1(n.colors),V.fromClass(Da,{decorations:e=>e.decorations})]}return op(_1);})();
 </script>
+<div class="mask" id="mask" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h2 id="mTitle"></h2><div class="bd" id="mBody"></div><div class="ft" id="mFoot"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" hidden></canvas>
 <script>
 {
 // ---------- Level data: each target is drawn from its own solution ----------
@@ -1850,12 +1876,144 @@ async function format() {
     await prettierLoad;
     const r = await prettier.formatWithCursor(getCode(), { cursorOffset: editor.state.selection.main.head, parser: 'babel',
       plugins: [prettierPlugins.babel, prettierPlugins.estree], singleQuote: true, printWidth: 80 });
-    if (r.formatted !== getCode()) setCode(r.formatted, r.cursorOffset);
+    const changed = r.formatted !== getCode();
+    if (changed) setCode(r.formatted, r.cursorOffset);
+    toast(changed ? 'Kode sudah dirapikan' : 'Kode sudah rapi, tidak ada yang diubah');
     run();
   } catch (e) {
     prettierLoad = e && e.type === 'error' ? null : prettierLoad;
     $('err').textContent = 'Gagal format: ' + String(e && e.message || 'Prettier tidak bisa dimuat').split('\n')[0];
+    toast('Format gagal, cek pesan error di bawah editor');
   } finally { $('fmt').textContent = 'Format'; }
+}
+
+// ---------- Materi: dipilih otomatis dari teknik yang dipakai solusi level ----------
+const TOPICS = [
+  { k: 'center', t: 'Menengahkan isi: justifyContent & alignItems', re: /justifyContent|alignItems/,
+    p: 'Di React Native setiap View adalah flex container dengan arah column. <code>justifyContent</code> mengatur posisi anak di sumbu utama (atas ke bawah), sedangkan <code>alignItems</code> di sumbu silang (kiri ke kanan). Nilai yang sering dipakai: <code>center</code>, <code>flex-start</code>, <code>flex-end</code>, <code>space-between</code>, <code>space-around</code>.',
+    c: "bg: { flex: 1, justifyContent: 'center', alignItems: 'center' }" },
+  { k: 'row', t: 'Arah baris: flexDirection & gap', re: /flexDirection: 'row'|gap:/,
+    p: 'Beda dengan CSS web, default arah di React Native adalah <code>column</code>. Pakai <code>flexDirection: \'row\'</code> supaya anak berjajar ke samping. Ingat, kalau arahnya row, <code>justifyContent</code> jadi mengatur posisi horizontal. <code>gap</code> memberi jarak yang sama antar-anak.',
+    c: "row: { flexDirection: 'row', gap: 20, alignItems: 'center' }" },
+  { k: 'flex1', t: 'Membagi ruang: flex: 1', re: /flex: 1\b/,
+    p: '<code>flex: 1</code> membuat View mengisi sisa ruang yang tersedia. Kalau beberapa saudara sama-sama <code>flex: 1</code>, ruangnya dibagi rata. Dengan <code>flex: 2</code>, View itu dapat dua kali lebih banyak.',
+    c: "top: { flex: 1 },   // 1 bagian\nbottom: { flex: 2 }, // 2 bagian" },
+  { k: 'self', t: 'Atur satu anak: alignSelf & space-between', re: /alignSelf|space-between/,
+    p: '<code>justifyContent: \'space-between\'</code> menaruh anak pertama dan terakhir di ujung, lalu sisa ruang dibagi di tengah. <code>alignSelf</code> menimpa <code>alignItems</code> induk, tapi hanya untuk satu anak itu saja.',
+    c: "box: { alignSelf: 'flex-end' } // anak ini saja pindah ke kanan" },
+  { k: 'spacing', t: 'Jarak: margin & padding', re: /margin|padding/,
+    p: '<code>padding</code> memberi jarak di dalam View, <code>margin</code> di luarnya. Ada versi praktis <code>paddingHorizontal</code>/<code>paddingVertical</code> dan <code>marginHorizontal</code>/<code>marginVertical</code>. Nilainya angka biasa, tanpa <code>px</code>.',
+    c: "card: { padding: 16, marginHorizontal: 12, marginTop: 8 }" },
+  { k: 'radius', t: 'Sudut bulat: borderRadius', re: /Radius/,
+    p: 'Lingkaran = kotak dengan <code>borderRadius</code> setengah dari lebarnya. Kapsul = radius setengah dari tingginya. Sudut juga bisa diatur satu-satu: <code>borderTopLeftRadius</code>, <code>borderTopRightRadius</code>, <code>borderBottomLeftRadius</code>, <code>borderBottomRightRadius</code>.',
+    c: "dot: { width: 80, height: 80, borderRadius: 40 },\nhalf: { width: 200, height: 100, borderTopLeftRadius: 100, borderTopRightRadius: 100 }" },
+  { k: 'border', t: 'Garis tepi: borderWidth & borderColor', re: /borderWidth|border(Top|Bottom|Left|Right)Width/,
+    p: 'Garis tepi butuh <code>borderWidth</code> dan <code>borderColor</code>. Bisa juga per sisi, misalnya <code>borderBottomWidth</code> + <code>borderBottomColor</code> untuk garis pemisah antar-baris. Ukuran <code>width</code>/<code>height</code> sudah termasuk tebal border.',
+    c: "row: { borderBottomWidth: 1, borderBottomColor: '#EEEEEE' }" },
+  { k: 'tri', t: 'Trik segitiga dari border', re: /transparent/,
+    p: 'Segitiga dibuat dari View dengan <code>width: 0</code> dan <code>height: 0</code>. Sisi kiri dan kanan diberi border berwarna <code>\'transparent\'</code>, dan sisi bawah diberi border berwarna. Tebal border bawah menentukan tinggi segitiganya.',
+    c: "tri: { width: 0, height: 0,\n  borderLeftWidth: 50, borderRightWidth: 50, borderBottomWidth: 80,\n  borderLeftColor: 'transparent', borderRightColor: 'transparent',\n  borderBottomColor: '#FFB703' }" },
+  { k: 'abs', t: 'Menumpuk: position absolute', re: /position: 'absolute'/,
+    p: 'Dengan <code>position: \'absolute\'</code>, View keluar dari alur flex dan ditempatkan pakai <code>top</code>, <code>left</code>, <code>right</code>, <code>bottom</code>, relatif terhadap induknya. Elemen yang ditulis belakangan muncul di atas. Kalau left dan right sama-sama 0, View meregang selebar induk.',
+    c: "badge: { position: 'absolute', top: -6, right: -6 },\nbar: { position: 'absolute', left: 0, right: 0, bottom: 0 }" },
+  { k: 'transform', t: 'Putar & geser: transform', re: /transform/,
+    p: 'Di React Native, <code>transform</code> berupa array berisi objek, bukan string seperti di CSS. Nilai putaran ditulis sebagai string dengan satuan, misalnya <code>\'45deg\'</code>. Translate dan scale cukup pakai angka.',
+    c: "d: { transform: [{ rotate: '45deg' }] },\nmove: { transform: [{ translateX: 10 }, { scale: 1.2 }] }" },
+  { k: 'overflow', t: 'Memotong isi: overflow hidden', re: /overflow/,
+    p: 'Isi View bisa keluar dari sudutnya yang bulat. <code>overflow: \'hidden\'</code> memotong anak yang keluar batas, jadi gambar di dalam kartu ikut membulat mengikuti <code>borderRadius</code> kartu.',
+    c: "card: { borderRadius: 8, overflow: 'hidden' }" },
+  { k: 'opacity', t: 'Transparansi: opacity', re: /opacity/,
+    p: '<code>opacity</code> bernilai 0 (tak terlihat) sampai 1 (penuh), dan berlaku ke View beserta semua anaknya. Cocok untuk membuat variasi warna yang lebih pudar dari satu warna dasar.',
+    c: "faded: { backgroundColor: '#3A86FF', opacity: 0.6 }" },
+  { k: 'wrap', t: 'Grid: flexWrap & persen', re: /flexWrap|'\d+(\.\d+)?%'/,
+    p: 'Untuk grid, pakai <code>flexDirection: \'row\'</code> + <code>flexWrap: \'wrap\'</code>, lalu beri tiap item lebar persen, misalnya <code>\'50%\'</code> untuk 2 kolom. Ukuran persen ditulis sebagai string.',
+    c: "grid: { flexDirection: 'row', flexWrap: 'wrap' },\nitem: { width: '50%', padding: 6 }" },
+  { k: 'text', t: 'Teks: Text & gaya huruf', re: /<Text/,
+    p: 'Semua teks wajib berada di dalam <code>&lt;Text&gt;</code>. Gaya huruf diatur dengan <code>fontSize</code>, <code>fontWeight</code> (string, misalnya <code>\'700\'</code>), <code>color</code>, <code>textAlign</code>, dan <code>lineHeight</code>. <code>&lt;Text&gt;</code> di dalam <code>&lt;Text&gt;</code> tetap satu baris, cocok untuk menebalkan satu kata. Untuk teks dicoret, pakai <code>textDecorationLine: \'line-through\'</code>.',
+    c: "<Text style={{ fontSize: 16, fontWeight: '700', color: '#212121' }}>\n  Halo <Text style={{ color: 'red' }}>dunia</Text>\n</Text>" },
+  { k: 'input', t: 'Kolom isian: TextInput', re: /TextInput/,
+    p: '<code>&lt;TextInput&gt;</code> menampilkan kolom isian. Teks abu-abu di dalamnya datang dari prop <code>placeholder</code>. Bentuknya diatur seperti View: <code>height</code>, <code>borderWidth</code>, <code>borderRadius</code>, <code>paddingHorizontal</code>.',
+    c: "<TextInput style={{ height: 44, borderRadius: 22, borderWidth: 1, paddingHorizontal: 16 }}\n  placeholder=\"Cari...\" />" },
+  { k: 'array', t: 'Gabung style: style array', re: /style=\{\[/,
+    p: 'Prop <code>style</code> bisa berupa array. Style di belakang menimpa yang di depan. Nilai <code>false</code> atau <code>null</code> diabaikan, jadi cocok untuk style bersyarat.',
+    c: "<View style={[s.chip, active && s.chipOn, { marginTop: 4 }]} />" },
+  { k: 'map', t: 'Mengulang: array & .map()', re: /\.map\(/,
+    p: 'Simpan data di array, lalu ubah jadi elemen dengan <code>.map()</code>. Beri setiap elemen prop <code>key</code> yang unik supaya React bisa melacaknya.',
+    c: "const items = ['Satu', 'Dua'];\n{items.map(t => <Text key={t}>{t}</Text>)}" },
+  { k: 'comp', t: 'Komponen sendiri & props', re: /const [A-Z]\w* = \(/,
+    p: 'Bagian yang berulang bisa dijadikan komponen: fungsi yang menerima <code>props</code> dan mengembalikan JSX. Isi di antara tag pembuka dan penutup diterima sebagai <code>children</code>.',
+    c: "const Ring = ({ size, color, children }) => (\n  <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color }}>\n    {children}\n  </View>\n);" },
+];
+const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Modal serbaguna: konfirmasi dan materi
+let modalDone = null;
+function modal(title, html, buttons) {
+  $('mTitle').textContent = title;
+  $('mBody').innerHTML = html;
+  $('mFoot').innerHTML = buttons.map((b, i) => `<button class="btn ${b.cls || ''}" data-i="${i}">${esc(b.label)}</button>`).join('');
+  $('mask').hidden = false;
+  const btns = $('mFoot').querySelectorAll('button');
+  btns[btns.length - 1].focus();
+  return new Promise(ok => { modalDone = v => { $('mask').hidden = true; modalDone = null; ok(v); }; })
+    .then(v => (buttons[v] ? buttons[v].value : undefined));
+}
+$('mFoot').addEventListener('click', e => { const b = e.target.closest('button'); if (b && modalDone) modalDone(+b.dataset.i); });
+$('mask').addEventListener('click', e => { if (e.target === $('mask') && modalDone) modalDone(-1); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && modalDone) modalDone(-1); });
+const confirmBox = (title, msg, ok, warn) => modal(title, `<p>${msg}</p>`, [
+  { label: 'Batal', value: false }, { label: ok, value: true, cls: warn ? 'warn' : 'p' }]);
+
+function showMateri() {
+  const found = TOPICS.filter(x => x.re.test(cur.c));
+  const html = `<p>Teknik yang dipakai di level <b>${esc(cur.n)}</b>:</p>` + found.map(x =>
+    `<h3>${esc(x.t)}</h3><p>${x.p}</p><pre>${esc(x.c)}</pre>`).join('') +
+    `<h3>Petunjuk level ini</h3><p>${esc(cur.h)}</p>`;
+  modal('Materi: ' + cur.n, html, [{ label: 'Tutup', value: true, cls: 'p' }]);
+}
+
+let toastT = 0;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2000);
+}
+
+// Ledakan konfeti waktu Submit
+function confetti(x, y, big) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('fx'), ctx = cv.getContext('2d'), dpr = devicePixelRatio || 1;
+  cv.hidden = false; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const cols = ['#61dafb', '#f5b72e', '#ef476f', '#22c55e', '#a78bfa', '#ffffff', '#fb8500'];
+  const ps = Array.from({ length: big ? 220 : 120 }, () => {
+    const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * (big ? 11 : 8);
+    return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, s: 5 + Math.random() * 6, r: Math.random() * 6,
+      vr: (Math.random() - .5) * .4, c: cols[Math.floor(Math.random() * cols.length)], round: Math.random() < .3 };
+  });
+  const t0 = performance.now();
+  (function tick(now) {
+    const k = (now - t0) / 1900;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of ps) {
+      p.vy += .25; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - k); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.s / 2, 0, 7); ctx.fill(); } else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    }
+    if (k < 1) requestAnimationFrame(tick); else { ctx.clearRect(0, 0, innerWidth, innerHeight); cv.hidden = true; }
+  })(t0);
+}
+function celebrate(m) {
+  const box = $('matchBox');
+  box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const r = box.getBoundingClientRect();
+  confetti(r.left + r.width / 2, r.top + r.height / 2, starsOf(m) === 3);
+}
+const matchClass = m => m >= 99.9 ? 'ok' : m >= 95 ? 'hi' : m >= 80 ? 'mid' : 'lo';
+function paintMatch(m) {
+  const box = $('matchBox');
+  box.classList.remove('ok', 'hi', 'mid', 'lo');
+  if (m != null) box.classList.add(matchClass(m));
 }
 
 // ---------- State ----------
@@ -1907,7 +2065,7 @@ async function open(id) {
   const cols = [...new Set((cur.c.match(/#[0-9A-Fa-f]{6}\b/g) || []).map(c => c.toUpperCase()))];
   $('cols').innerHTML = cols.map(c => `<button class="col" data-c="${c}" title="Salin warna"><i style="background:${c}"></i>${c}</button>`).join('');
   setCode(store.code[id] ?? (cur.m === 'shape' ? SHAPE_START : PHONE_START));
-  drawLevels(); showBest(); $('next').hidden = true;
+  drawLevels(); showBest(); $('next').hidden = true; paintMatch(null); $('match').textContent = '–';
   if (!ready) return;
   targetEl = render(cur.c, W, H);
   $('tgt').replaceChildren(targetEl);
@@ -1940,6 +2098,7 @@ async function run() {
   const st = starsOf(m);
   $('match').textContent = (m >= 99.9 ? 100 : Math.floor(m * 10) / 10).toFixed(1) + '%';
   $('stars').textContent = '★'.repeat(st) + '☆'.repeat(3 - st);
+  paintMatch(m);
   const score = scoreOf(m, minLen(src), minLen(lv.c));
   if (lv.m === 'shape') $('scoreLbl').textContent = `Bintang · skor ${score}`;
   last = { id: lv.id, match: m, score, src };
@@ -1958,6 +2117,7 @@ async function submit() {
   $('bestLbl').textContent = better ? 'Terbaik · rekor baru!' : 'Terbaik · belum lewat rekor';
   const list = modeList(cur.m), i = list.indexOf(cur);
   $('next').hidden = !(starsOf(m) === 3 && i < list.length - 1);
+  celebrate(m);
 }
 const queue = () => { clearTimeout(timer); timer = setTimeout(run, 300); };
 
@@ -1979,8 +2139,15 @@ $('levels').addEventListener('click', e => { const b = e.target.closest('.chip')
 onEdit = () => { $('chars').textContent = `${editor.state.doc.length} karakter`; queue(); };
 $('fmt').addEventListener('click', format);
 $('submit').addEventListener('click', submit);
-$('reset').addEventListener('click', () => {
-  setCode(cur.m === 'shape' ? SHAPE_START : PHONE_START); run();
+$('reset').addEventListener('click', async () => {
+  if (!await confirmBox('Reset kode?', 'Kode kamu di level ini akan diganti dengan kode awal. Skor terbaik tetap tersimpan.', 'Ya, reset', true)) return;
+  setCode(cur.m === 'shape' ? SHAPE_START : PHONE_START); run(); toast('Kode dikembalikan ke awal');
+});
+$('learn').addEventListener('click', showMateri);
+$('sol').querySelector('summary').addEventListener('click', async e => {
+  if ($('sol').open) return;
+  e.preventDefault();
+  if (await confirmBox('Lihat solusi?', 'Coba dulu sendiri biar makin jago. Kalau sudah mentok, solusi lengkapnya bisa dibuka di sini.', 'Lihat solusi')) $('sol').open = true;
 });
 $('useSol').addEventListener('click', () => { setCode(cur.c); run(); });
 $('next').addEventListener('click', () => {
