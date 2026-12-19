@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dihabibi.github.io/rn-battle/sitemap.xml
