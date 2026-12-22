@@ -45,7 +45,7 @@ button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px so
 .num[data-d=Sedang]{background:#f5b72e}.num[data-d=Sulit]{background:#ff6b6b;color:#fff}
 .meta{display:flex;flex-direction:column;flex:1;line-height:1.3}
 .meta b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta small{font-size:12px;color:var(--mute)}
+.meta small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lm{display:none}
 .caret{color:var(--mute);font-size:13px;white-space:nowrap}
 .prog{display:flex;gap:18px;margin-left:auto;align-items:center}
 .pg{display:grid;gap:5px;width:104px;font-size:12px;color:var(--mute)}
@@ -66,6 +66,7 @@ button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px so
   <div class="seg" id="modes">
     <button data-m="shape" aria-pressed="true">Bentuk</button>
     <button data-m="phone" aria-pressed="false">Layout HP</button>
+    <button data-m="block" aria-pressed="false">Susun Blok</button>
   </div>
   <div class="sub" id="status">Memuat compiler…</div>
 </header>
@@ -73,7 +74,7 @@ button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px so
   <button class="nav" id="prevLv" aria-label="Level sebelumnya">‹</button>
   <button class="cur" id="pick" aria-haspopup="dialog" title="Pilih level">
     <span class="num" id="lvNum">1</span>
-    <span class="meta"><b id="lvTitle">Memuat…</b><small id="lvSub"></small></span>
+    <span class="meta"><b id="lvTitle">Memuat…</b><small><span class="lm" id="lvMode"></span><span id="lvSub"></span></small></span>
     <span class="caret">Semua level ▾</span>
   </button>
   <button class="nav" id="nextLv" aria-label="Level berikutnya">›</button>
@@ -96,7 +97,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 12px;min-height:36px;font-weight:600;font-size:13px}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#0b1a20}
 .ed{position:relative;flex:1;display:flex;flex-direction:column;background:#1e1e1e}
-.cm{flex:1;position:relative;min-height:460px}.cm .cm-editor{position:absolute;inset:0}.cm .cm-editor.cm-focused{outline:none}
+.cm{flex:1;display:flex;flex-direction:column;min-height:460px}.cm .cm-editor{flex:1;min-height:0;height:100%}.cm .cm-editor.cm-focused{outline:none}
 .err{margin:0;padding:10px 16px;font:13px/1.45 "JetBrains Mono",monospace;color:#ffb3b3;background:#2a1215;border-top:1px solid #4a1c22;white-space:pre-wrap}
 .err:empty{display:none}
 .stage{padding:16px;display:flex;justify-content:center}
@@ -141,7 +142,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,
 @keyframes fade{from{opacity:0}}@keyframes rise{from{transform:translateY(12px);opacity:0}}
 .box.wide{width:min(1120px,100%);height:min(880px,92vh);max-height:none}
 .phd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 10px}
-.phd h2{padding:0}
+.phd h2{padding:0;flex:1}
 .x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:26px;line-height:1}
 .ptools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 20px 12px;border-bottom:1px solid var(--line)}
 .ptabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;overflow-x:auto;max-width:100%}
@@ -155,7 +156,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,
 .tile:hover{border-color:var(--acc)}
 .tile[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .th{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#f1f3f5;border-bottom:1px solid var(--line)}
-.phone .th{aspect-ratio:9/16}
+.tile.ph .th{aspect-ratio:9/16}
 .th>div{position:absolute!important;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .tl{display:grid;gap:2px;padding:8px 10px 10px}
 .tl b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -167,6 +168,24 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,
 .pft .btn{min-height:44px;font-size:14px}
 .pempty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
 #outFit{touch-action:pan-y}
+/* Mode Susun Blok */
+.blk{display:none;flex:1;flex-direction:column;min-height:460px;background:#1e1e1e;color:#d4d4d4}
+main[data-k=block] .ed{display:none}main[data-k=block] .blk{display:flex}
+main[data-k=block] #fmt,main[data-k=block] ~ .abar #abFmt{display:none}
+.pal{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;background:#252526;border-bottom:1px solid #333}
+.pal p{width:100%;margin:0;font:600 12px "Inter Tight",system-ui,sans-serif;color:#9da5b4}
+.chipb{font:13px/1.3 "JetBrains Mono",ui-monospace,monospace;padding:8px 10px;min-height:38px;border-radius:8px;border:1px solid #3c3c3c;background:#2d2d30;color:#d4d4d4;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.chipb:hover{border-color:#61dafb88}
+.chipb[aria-pressed=true]{border-color:#61dafb;background:#094771;box-shadow:0 0 0 2px #61dafb55}
+.chipb.used{display:none}
+.pal .done{font:600 13px "Inter Tight",system-ui,sans-serif;color:#22c55e}
+.bcode{flex:1;min-height:0;margin:0;overflow:auto;padding:12px 14px;font:13.5px/2 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#d4d4d4}
+.slot{display:inline-flex;align-items:center;vertical-align:middle;min-width:118px;min-height:30px;padding:0 10px;margin:1px 0;border:1.5px dashed #61dafb99;border-radius:7px;background:#61dafb14;color:#61dafb;font-size:12px;line-height:1.3;cursor:pointer;white-space:nowrap}
+.slot.full{border-style:solid;border-color:#4b4b4f;background:#2d2d30;color:#d4d4d4;font-size:13px;touch-action:none;cursor:grab}
+.slot.want{border-color:#f5b72e;background:#f5b72e1f;color:#f5b72e}
+.slot.hover{border-color:#22c55e;background:#22c55e26;color:#22c55e;border-style:solid}
+.ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-130%);box-shadow:0 10px 30px #000a;border-color:#61dafb}
+.hl-k{color:#569cd6}.hl-ctl{color:#c586c0}.hl-c{color:#6a9955;font-style:italic}.hl-s{color:#ce9178}.hl-n{color:#b5cea8}.hl-t{color:#4ec9b0}.hl-p{color:#9cdcfe}
 details{margin:0 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:14px}
 details pre{margin:0;padding:12px 14px;max-height:260px;overflow:auto;font:12px/1.5 "JetBrains Mono",monospace;background:#0b0d11;color:#dfe6ee}
@@ -178,30 +197,41 @@ details .btn{margin:10px 14px}
   main[data-v=code] #pnOut,main[data-v=out] #pnOut,main[data-v=tgt] #pnTgt{display:flex}
   .vtabs{display:flex}.vtabs [data-v=code]{display:none}
   .pg{display:none}.sub{display:none}
-  .cm{min-height:calc(100vh - 230px)}
+  .cm,.blk{min-height:calc(100vh - 230px)}
 }
-/* HP: satu panel per tab, tombol utama di bawah layar */
+/* HP: layar dibagi jadi bar atas, isi, dan bar tombol bawah. Isi yang panjang di-scroll di dalam main, editor selalu pas */
 @media (max-width:760px){
-  .top{padding:8px 12px;gap:8px 12px}.logo{font-size:19px}
-  .seg button{padding:6px 12px;min-height:38px;font-size:14px}
-  .lvbar{padding:6px 10px;gap:6px}.cur{flex:1;padding-right:10px}.nav{width:40px}.prog{display:none}.caret{display:none}
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;height:var(--vvh,100dvh);overflow:hidden}
+  .chrome{position:relative;flex:none}
+  main{display:block;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  main[data-v=code]{overflow:hidden}
+  main[data-v=code] #pnCode{height:100%}
+  .top{display:none}
+  .lvbar{padding:6px 8px;gap:6px}.cur{flex:1;min-height:42px;padding:3px 10px 3px 3px;gap:10px;border-radius:12px}
+  .num{min-width:34px;height:34px;font-size:14px;border-radius:9px}.meta b{font-size:14px}.meta small{font-size:11px}.lm{display:inline}
+  .nav{width:38px;height:42px;font-size:22px;border-radius:10px}.prog{display:none}.caret{display:none}
+  .seg button{padding:6px 12px;min-height:36px;font-size:14px}
+  .phd{flex-wrap:wrap}.phd h2{font-size:18px;flex-basis:100%;order:-1;margin-bottom:4px}#pModes{flex:1}#pModes button{flex:1}
   main{grid-template-columns:minmax(0,1fr)}
   main .pn{display:none;border-right:0}
   main[data-v=code] #pnCode,main[data-v=out] #pnOut,main[data-v=tgt] #pnTgt{display:flex}
   main[data-v=code] #pnOut{display:none}
-  .vtabs{padding:6px 10px}.vtabs [data-v=code]{display:flex}
+  .vtabs{padding:0 8px 6px;gap:4px}.vtabs [data-v=code]{display:flex}.vtabs button{min-height:36px;font-size:14px}
   .dsk{display:none!important}
-  .cm{min-height:0}#pnCode .ed{flex:none}
+  .cm{min-height:0}#pnCode .ed{flex:1;min-height:0}.blk{min-height:0}
+  .pal{padding:10px 12px;gap:6px}.chipb{font-size:12px;padding:7px 9px;min-height:36px}.bcode{font-size:12.5px;padding:10px 12px}.slot{min-width:96px}
+  #pModes button{padding:6px 8px;font-size:13px}
   .cm .cm-editor{font-size:13px}
   #pnOut .ph{order:-2}#pnOut .stats{order:-1;padding-top:12px}#pnOut .stage{padding-top:0}
-  .ph{padding:8px 12px;min-height:46px}
+  .ph{padding:6px 12px;min-height:40px}
+  #pnCode .ph{min-height:34px;padding:2px 8px 2px 12px}#pnCode .ph h2{display:none}#pnCode .ph .r{margin-left:0;flex:1;justify-content:space-between}#pnCode .ph .btn{min-height:28px;padding:2px 10px;font-size:12px}
   .stage{padding:12px}.stats{gap:8px;padding:0 12px 12px}.st{padding:8px 10px}.st b{font-size:20px}
   .info{padding:12px}.cols{padding:0 12px}.learn{margin:0 12px 10px;width:calc(100% - 24px)}details{margin:0 12px 12px}.next{margin:0 12px 12px}
-  .abar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
-  .abar .btn{min-height:46px;font-size:15px;padding:0 16px}.abar .grow{flex:1}
+  .abar{display:flex;flex:none;position:relative;z-index:30;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+  .abar .btn{min-height:46px;font-size:15px;padding:0 16px}.abar .grow{flex:1;min-width:0}
   .abm{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px;background:var(--bg);font-weight:800;font-size:15px}
   .abm .stars{font-size:13px;letter-spacing:0}
-  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   .mask{padding:0}
   .box{align-self:end;border-radius:18px 18px 0 0;max-height:90vh}
@@ -211,8 +241,11 @@ details .btn{margin:10px 14px}
   .pgrid.phone{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 }
 /* Keyboard HP terbuka: sembunyikan bar atas dan bawah supaya editor lega */
-html.kb .top,html.kb .lvbar,html.kb .abar{display:none}
-html.kb body{padding-bottom:0}
+@media (max-width:380px){
+  .abar{gap:6px;padding-left:8px;padding-right:8px}.abar .btn{padding:0 12px}.abm{padding:0 10px}.abm .stars{display:none}
+  .vtabs button{gap:4px;font-size:13px}.mp{padding:1px 6px;font-size:11px}
+}
+html.kb .top,html.kb .lvbar,html.kb .abar,html.kb #pnCode .ph{display:none}
 </style>
 <main id="main" data-v="code">
   <section class="pn" id="pnCode">
@@ -220,6 +253,10 @@ html.kb body{padding-bottom:0}
     <div class="ed">
       <div class="cm" id="code" aria-label="Kode React Native"></div>
       <pre class="err" id="err"></pre>
+    </div>
+    <div class="blk" id="blk">
+      <div class="pal" id="pal"></div>
+      <pre class="bcode" id="bcode"></pre>
     </div>
   </section>
 
@@ -278,7 +315,7 @@ var CM=(()=>{var Qr=Object.defineProperty;var tp=Object.getOwnPropertyDescriptor
   <button class="btn p grow" id="abSub">Submit</button>
 </div>
 <div class="mask" id="pmask" hidden><div class="box wide" role="dialog" aria-modal="true" aria-labelledby="pTitle">
-  <div class="phd"><h2 id="pTitle">Pilih level</h2><button class="x" id="pClose" aria-label="Tutup">×</button></div>
+  <div class="phd"><h2 id="pTitle">Pilih level</h2><div class="seg" id="pModes"><button data-m="shape">Bentuk</button><button data-m="phone">Layout HP</button><button data-m="block">Susun Blok</button></div><button class="x" id="pClose" aria-label="Tutup">×</button></div>
   <div class="ptools">
     <div class="ptabs" id="pTabs"></div>
     <input class="psearch" id="pSearch" type="search" placeholder="Cari nama atau nomor level" aria-label="Cari level">
@@ -5330,6 +5367,101 @@ const SIZE = { shape: [400, 300], phone: [360, 640] };
 const DIFFS = ['Mudah', 'Sedang', 'Sulit'];
 // Urutan level per mode: Mudah dulu, lalu Sedang, lalu Sulit
 const modeList = m => DIFFS.flatMap(d => L.filter(l => l.m === m && l.d === d));
+const MODES = { shape: 'Bentuk', phone: 'Layout HP', block: 'Susun Blok' };
+
+// ---------- Mode Susun Blok: soal dibuat dari solusi level Bentuk dan Layout HP ----------
+// Beberapa properti style diambil dari kode jadi blok, ditambah blok pengecoh dengan nilai lain.
+const ENUMS = {
+  justifyContent: ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'],
+  alignItems: ['flex-start', 'center', 'flex-end', 'stretch'], alignSelf: ['flex-start', 'center', 'flex-end', 'stretch'],
+  flexDirection: ['row', 'column'], flexWrap: ['wrap', 'nowrap'], position: ['absolute', 'relative'],
+  textAlign: ['left', 'center', 'right'], fontWeight: ['400', '700', '800'], overflow: ['hidden', 'visible'],
+};
+const NUMS = ['flex', 'gap', 'borderRadius', 'padding', 'borderWidth', 'width', 'height', 'margin', 'opacity', 'fontSize', 'top', 'left'];
+const EKEYS = Object.keys(ENUMS);
+function splitTop(str) {
+  const out = []; let d = 0, q = null, cur = '';
+  for (const ch of str) {
+    if (q) { cur += ch; if (ch === q) q = null; continue; }
+    if (ch === "'" || ch === '"') { q = ch; cur += ch; continue; }
+    if ('([{'.includes(ch)) d++;
+    if (')]}'.includes(ch)) d--;
+    if (ch === ',' && d === 0) { out.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+function makeBlock(base, k, seed, nDecoy) {
+  const cands = []; let inSheet = false;
+  const rows = base.c.split('\n').map((t, li) => {
+    if (/StyleSheet\.create\(\{/.test(t)) { inSheet = true; return { t }; }
+    if (inSheet && /^\}\);/.test(t)) { inSheet = false; return { t }; }
+    const m = inSheet && t.match(/^(\s*)(\w+): \{ (.*) \},$/);
+    if (!m) return { t };
+    const ents = splitTop(m[3]);
+    ents.forEach((e, ei) => {
+      const mm = e.match(/^(\w+): (.+)$/); if (!mm) return;
+      const [, key, val] = mm; let pr = -1;
+      if (ENUMS[key] && /^'[^']*'$/.test(val) && ENUMS[key].includes(val.slice(1, -1))) pr = EKEYS.indexOf(key);
+      else if (NUMS.includes(key) && /^-?\d+(\.\d+)?$/.test(val)) pr = 20 + NUMS.indexOf(key);
+      if (pr >= 0) cands.push({ li, ei, key, val, obj: m[2], pr });
+    });
+    return { ind: m[1], name: m[2], ents };
+  });
+  cands.sort((a, b) => a.pr - b.pr || a.li - b.li || a.ei - b.ei);
+  const pick = [];
+  for (const cap of [1, 2, 99]) {
+    for (const c of cands) if (pick.length < k && !pick.includes(c) && pick.filter(p => p.obj === c.obj).length < cap) pick.push(c);
+    if (pick.length >= k) break;
+  }
+  if (pick.length < k) return null;
+  pick.sort((a, b) => a.li - b.li || a.ei - b.ei);
+  const answers = pick.map(c => `${c.key}: ${c.val}`), decoys = [];
+  pick.forEach((c, i) => {
+    if (decoys.length >= nDecoy) return;
+    let alt;
+    if (ENUMS[c.key]) { const vs = ENUMS[c.key].filter(v => `'${v}'` !== c.val); alt = `'${vs[(seed + i) % vs.length]}'`; }
+    else { const n = parseFloat(c.val); alt = c.key === 'flex' ? (n === 1 ? 2 : 1) : c.key === 'opacity' ? (n === 1 ? 0.5 : 1) : n === 0 ? 12 : n * 2; }
+    const txt = `${c.key}: ${alt}`;
+    if (!answers.includes(txt) && !decoys.includes(txt)) decoys.push(txt);
+  });
+  pick.forEach((c, i) => { rows[c.li].ents[c.ei] = { slot: i }; });
+  const blocks = [...answers.map((t, i) => ({ t, a: i })), ...decoys.map(t => ({ t, a: -1 }))];
+  let x = seed * 7919 + 13;
+  const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+  for (let i = blocks.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [blocks[i], blocks[j]] = [blocks[j], blocks[i]]; }
+  return { rows, blocks, k };
+}
+function blockSrc(lv, placed) {
+  return lv.bk.rows.map(r => r.ents
+    ? `${r.ind}${r.name}: { ${r.ents.map(e => typeof e === 'string' ? e : placed[e.slot] != null ? lv.bk.blocks[placed[e.slot]].t : null).filter(Boolean).join(', ')} },`
+    : r.t).join('\n');
+}
+{
+  // Jumlah blok naik bertahap: level 1 = 1 blok, level 100 = 8 blok
+  const BL = [];
+  const want = i => 1 + Math.floor(i * 7 / 99);
+  for (const d of DIFFS) {
+    const quota = d === 'Mudah' ? [17, 17] : [17, 16];
+    ['shape', 'phone'].forEach((m, mi) => {
+      let got = 0;
+      for (const base of L.filter(l => l.m === m && l.d === d)) {
+        if (got >= quota[mi]) break;
+        const k0 = want(BL.length);
+        let bk = null;
+        for (let k = k0; k >= Math.max(1, k0 - 2) && !bk; k--) bk = makeBlock(base, k, BL.length + 3, Math.ceil(k * 0.75));
+        if (!bk) continue;
+        got++;
+        BL.push({ id: 'b' + (BL.length + 1), m: 'block', d, n: base.n, base, c: base.c, bk,
+          h: `Taruh ${bk.k} blok di tempat kosong yang benar. Ada juga blok pengecoh yang tidak dipakai. Petunjuk: ${base.h}` });
+      }
+    });
+  }
+  L.push(...BL);
+}
+const sizeOf = lv => SIZE[lv.base ? lv.base.m : lv.m];
+const tallOf = lv => sizeOf(lv)[1] > 400;
 
 // ---------- Mini React Native renderer (View/Text/TextInput -> DOM with RN defaults) ----------
 const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
@@ -5655,6 +5787,7 @@ function setCode(src, cursor) {
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 let prettierLoad = null;
 async function format() {
+  if (cur && cur.m === 'block') return;
   const P = 'https://cdn.jsdelivr.net/npm/prettier@3.3.3/';
   prettierLoad ||= loadScript(P + 'standalone.js').then(() => Promise.all([loadScript(P + 'plugins/babel.js'), loadScript(P + 'plugins/estree.js')]));
   try {
@@ -5797,7 +5930,7 @@ async function celebrate(m) {
   confetti(r.left + r.width / 2, r.top + r.height / 2, starsOf(m) === 3);
 }
 const matchClass = m => m >= 99.9 ? 'ok' : m >= 95 ? 'hi' : m >= 80 ? 'mid' : 'lo';
-function paintMatch(m) {
+function paintMatch(m, stars) {
   const box = $('matchBox');
   box.classList.remove('ok', 'hi', 'mid', 'lo');
   if (m != null) box.classList.add(matchClass(m));
@@ -5807,14 +5940,97 @@ function paintMatch(m) {
     if (m != null) el.classList.add(matchClass(m) + '-c');
   }
   $('mp').textContent = txt; $('abMatch').textContent = txt;
-  const st = m == null ? 0 : starsOf(m);
+  const st = m == null ? 0 : stars ?? starsOf(m);
   $('abStars').textContent = '★'.repeat(st) + '☆'.repeat(3 - st);
 }
 
+// ---------- Susun Blok: tampilan dan interaksi ----------
+let placed = [], selBlock = null, drag = null, dragJust = false;
+const currentSrc = () => cur && cur.m === 'block' ? blockSrc(cur, placed) : getCode();
+// Pewarnaan kode sederhana untuk tampilan blok (bukan editor)
+function hl(src) {
+  const re = /(\/\/.*)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|(\b(?:const|let|function|true|false|null)\b)|(\b(?:return|export|default|import|from)\b)|(<\/?[A-Za-z][\w.]*|\/>)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*:)/g;
+  let out = '', i = 0, m;
+  while ((m = re.exec(src))) {
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'ctl' : m[5] ? 't' : m[6] ? 'n' : 'p';
+    out += esc(src.slice(i, m.index)) + `<span class="hl-${cls}">${esc(m[0])}</span>`;
+    i = re.lastIndex;
+  }
+  return out + esc(src.slice(i));
+}
+function renderBlocks() {
+  if (!cur || cur.m !== 'block') return;
+  const bk = cur.bk, used = new Set(placed.filter(v => v != null)), n = used.size;
+  const left = bk.blocks.filter((_, i) => !used.has(i)).length;
+  $('pal').innerHTML = `<p>${selBlock != null ? 'Sekarang ketuk tempat kosong yang berwarna kuning' : 'Seret blok ke tempat kosong, atau ketuk blok lalu ketuk tempatnya'}</p>` +
+    bk.blocks.map((b, i) => `<button class="chipb${used.has(i) ? ' used' : ''}" data-b="${i}" aria-pressed="${selBlock === i}">${hl(b.t)}</button>`).join('') +
+    (left === 0 ? '<span class="done">Semua blok terpakai</span>' : '');
+  $('bcode').innerHTML = bk.rows.map(r => r.ents
+    ? `${esc(r.ind)}<span class="hl-p">${r.name}</span>: { ${r.ents.map(e => typeof e === 'string' ? hl(e) : slotHtml(e.slot)).join(', ')} },`
+    : hl(r.t)).join('\n');
+  $('chars').textContent = `${n} dari ${bk.k} tempat terisi`;
+}
+function slotHtml(i) {
+  const b = placed[i];
+  return b != null ? `<span class="slot full" data-s="${i}" title="Ketuk untuk melepas"><span>${hl(cur.bk.blocks[b].t)}</span></span>`
+    : `<span class="slot${selBlock != null ? ' want' : ''}" data-s="${i}">tempat ${i + 1}</span>`;
+}
+function afterBlocks() { store.blocks[cur.id] = placed.slice(); save(); renderBlocks(); run(); }
+function placeBlock(bi, si) {
+  const prev = placed.indexOf(bi);
+  if (prev >= 0) placed[prev] = null;
+  placed[si] = bi; selBlock = null; afterBlocks();
+}
+$('pal').addEventListener('click', e => {
+  if (dragJust) return;
+  const c = e.target.closest('.chipb'); if (!c) return;
+  const i = +c.dataset.b; selBlock = selBlock === i ? null : i; renderBlocks();
+});
+$('bcode').addEventListener('click', e => {
+  if (dragJust) return;
+  const sl = e.target.closest('.slot'); if (!sl) return;
+  const si = +sl.dataset.s;
+  if (selBlock != null) placeBlock(selBlock, si);
+  else if (placed[si] != null) { placed[si] = null; afterBlocks(); }
+  else toast('Pilih blok dulu, lalu ketuk tempat ini');
+});
+// Seret: bekerja dengan mouse maupun jari
+$('blk').addEventListener('pointerdown', e => {
+  const c = e.target.closest('.chipb, .slot.full'); if (!c || e.button > 0) return;
+  const fromSlot = c.classList.contains('slot');
+  drag = { bi: fromSlot ? placed[+c.dataset.s] : +c.dataset.b, from: fromSlot ? +c.dataset.s : null, x: e.clientX, y: e.clientY, el: null };
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.el) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    drag.el = document.createElement('div'); drag.el.className = 'chipb ghost';
+    drag.el.innerHTML = hl(cur.bk.blocks[drag.bi].t); document.body.appendChild(drag.el);
+    selBlock = null;
+    for (const sl of $('bcode').querySelectorAll('.slot')) sl.classList.add('want');
+  }
+  e.preventDefault();
+  drag.el.style.left = e.clientX + 'px'; drag.el.style.top = e.clientY + 'px';
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot');
+  for (const sl of $('bcode').querySelectorAll('.slot.hover')) if (sl !== over) sl.classList.remove('hover');
+  if (over) over.classList.add('hover');
+}, { passive: false });
+addEventListener('pointerup', e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.el) return;
+  d.el.remove(); dragJust = true; setTimeout(() => { dragJust = false; }, 60);
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot');
+  if (over) placeBlock(d.bi, +over.dataset.s);
+  else if (d.from != null) { placed[d.from] = null; afterBlocks(); }
+  else renderBlocks();
+});
+addEventListener('pointercancel', () => { if (drag && drag.el) drag.el.remove(); drag = null; renderBlocks(); });
+
 // ---------- State ----------
 const KEY = 'rnbattle:v1';
-let store = { code: {}, best: {}, last: 'shape', lastId: { shape: 's1', phone: 'p1' } };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = { ...store, ...s }; } catch (e) {}
+let store = { code: {}, best: {}, blocks: {}, last: 'shape', lastId: { shape: 's1', phone: 'p1', block: 'b1' } };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = { ...store, ...s, lastId: { ...store.lastId, ...(s.lastId || {}) }, blocks: s.blocks || {} }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 
 let mode = store.last, cur = null, targetPx = {}, targetEl = null, token = 0, timer = 0, ready = false;
@@ -5826,7 +6042,7 @@ function fit(fitEl, inner, W, H) {
   if (avail <= 0) return;
   // Di HP, tinggi kanvas dibatasi sisa layar supaya hasil dan skor terlihat tanpa scroll
   const maxH = narrow() ? Math.max(240, innerHeight - $('chrome').offsetHeight - $('abar').offsetHeight - 150)
-    : mode === 'phone' ? Math.max(320, innerHeight * 0.62) : 9999;
+    : cur && tallOf(cur) ? Math.max(320, innerHeight * 0.62) : 9999;
   const k = Math.min(1, avail / W, maxH / H);
   fitEl.style.width = W * k + 'px'; fitEl.style.height = H * k + 'px';
   for (const el of inner) { el.style.width = W + 'px'; el.style.height = H + 'px'; el.style.transform = `scale(${k})`; }
@@ -5834,7 +6050,7 @@ function fit(fitEl, inner, W, H) {
 }
 function layout() {
   if (!cur) return;
-  const [W, H] = SIZE[cur.m];
+  const [W, H] = sizeOf(cur);
   fit($('outFit'), [$('out'), $('ov')], W, H);
   fit($('tgtFit'), [$('tgt')], W, H);
 }
@@ -5847,6 +6063,7 @@ function drawLevels() {
   if (cur) {
     $('lvNum').textContent = i + 1; $('lvNum').dataset.d = cur.d;
     $('lvTitle').textContent = cur.n;
+    $('lvMode').textContent = MODES[cur.m] + ' · ';
     $('lvSub').textContent = `${cur.d} · level ${i + 1} dari ${list.length}`;
     $('prevLv').disabled = i <= 0; $('nextLv').disabled = i >= list.length - 1;
   }
@@ -5861,9 +6078,10 @@ function drawLevels() {
 let pTab = 'Semua', thumbJob = 0;
 const thumbs = {};
 function openPicker() {
-  $('pTitle').textContent = 'Pilih level · ' + (mode === 'shape' ? 'Bentuk' : 'Layout HP');
+  $('pTitle').textContent = 'Pilih level · ' + MODES[mode];
   $('pGrid').classList.toggle('phone', mode === 'phone');
   pTab = 'Semua'; $('pSearch').value = ''; $('pTodo').checked = false;
+  [...$('pModes').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.m === mode));
   $('pmask').hidden = false;
   drawPicker(true);
   if (!narrow()) $('pSearch').focus();
@@ -5879,7 +6097,7 @@ function drawPicker(scrollToCur) {
     (pTab === 'Semua' || l.d === pTab) && (!todo || doneOf(l.id) < 3) && (!q || l.n.toLowerCase().includes(q) || String(n) === q));
   $('pGrid').innerHTML = shown.length ? shown.map(([l, n]) => {
     const st = doneOf(l.id);
-    return `<button class="tile${st === 3 ? ' done' : ''}" data-id="${l.id}" aria-current="${cur && cur.id === l.id}" aria-label="Level ${n}: ${esc(l.n)}"><span class="n">${n}</span><span class="th"></span><span class="tl"><b>${esc(l.n)}</b><small><span>${l.d}</span><em>${'★'.repeat(st)}${'☆'.repeat(3 - st)}</em></small></span></button>`;
+    return `<button class="tile${st === 3 ? ' done' : ''}${tallOf(l) ? ' ph' : ''}" data-id="${l.id}" aria-current="${cur && cur.id === l.id}" aria-label="Level ${n}: ${esc(l.n)}"><span class="n">${n}</span><span class="th"></span><span class="tl"><b>${esc(l.n)}</b><small><span>${l.d}</span><em>${'★'.repeat(st)}${'☆'.repeat(3 - st)}</em></small></span></button>`;
   }).join('') : '<p class="pempty">Tidak ada level yang cocok.</p>';
   const done = list.filter(l => doneOf(l.id) === 3).length, stars = list.reduce((a, l) => a + doneOf(l.id), 0);
   $('pSum').textContent = `${done} dari ${list.length} level selesai · ${stars} bintang`;
@@ -5894,7 +6112,7 @@ function fillThumbs() {
     if (job !== thumbJob || $('pmask').hidden || !ready) return;
     const t0 = performance.now();
     while (i < tiles.length && performance.now() - t0 < 14) {
-      const tile = tiles[i++], lv = byId(tile.dataset.id), [W, H] = SIZE[lv.m];
+      const tile = tiles[i++], lv = byId(tile.dataset.id), [W, H] = sizeOf(lv);
       try { thumbs[lv.id] ||= render(lv.c, W, H, true); } catch (e) { continue; }
       const th = tile.querySelector('.th');
       th.replaceChildren(thumbs[lv.id]); thumbs[lv.id].style.transform = `scale(${th.clientWidth / W})`;
@@ -5925,21 +6143,23 @@ function setView(v) {
 }
 const outVisible = () => $('pnOut').offsetParent !== null;
 // Editor di HP mengisi sisa tinggi layar; menyesuaikan saat keyboard muncul
+// Tinggi layout di HP mengikuti layar yang benar-benar terlihat (mengecil saat keyboard muncul)
 function sizeEditor() {
-  const ed = $('pnCode').querySelector('.ed'), vv = window.visualViewport;
+  const vv = window.visualViewport, root = document.documentElement;
   const kb = narrow() && !!vv && vv.height < innerHeight * 0.8 && editor.hasFocus;
-  document.documentElement.classList.toggle('kb', kb);
-  if (!narrow()) { ed.style.height = ''; return; }
-  const vh = vv ? vv.height : innerHeight;
-  const used = $('chrome').offsetHeight + $('pnCode').querySelector('.ph').offsetHeight + (kb ? 0 : $('abar').offsetHeight);
-  ed.style.height = Math.max(180, vh - used) + 'px';
+  root.classList.toggle('kb', kb);
+  if (narrow() && vv) root.style.setProperty('--vvh', vv.height + 'px'); else root.style.removeProperty('--vvh');
+  if (kb) scrollTo(0, 0);
 }
 
 async function open(id) {
   cur = byId(id);
   store.lastId[cur.m] = id; store.last = cur.m; save();
-  const [W, H] = SIZE[cur.m];
+  const [W, H] = sizeOf(cur);
   $('size').textContent = `${W} × ${H}`;
+  $('main').dataset.k = cur.m;
+  $('vtabs').children[0].textContent = cur.m === 'block' ? 'Susun' : 'Kode';
+  $('useSol').textContent = cur.m === 'block' ? 'Pasang jawaban' : 'Salin ke editor';
   $('lvName').textContent = `${cur.d} · ${cur.n}`;
   $('lvHint').textContent = cur.h;
   $('solCode').textContent = cur.c;
@@ -5947,7 +6167,8 @@ async function open(id) {
   $('scoreLbl').textContent = cur.m === 'shape' ? 'Bintang · skor –' : 'Bintang';
   const cols = [...new Set((cur.c.match(/#[0-9A-Fa-f]{6}\b/g) || []).map(c => c.toUpperCase()))];
   $('cols').innerHTML = cols.map(c => `<button class="col" data-c="${c}" title="Salin warna"><i style="background:${c}"></i>${c}</button>`).join('');
-  setCode(store.code[id] ?? (cur.m === 'shape' ? SHAPE_START : PHONE_START));
+  if (cur.m === 'block') { placed = Array.from({ length: cur.bk.k }, (_, i) => (store.blocks[id] || [])[i] ?? null); selBlock = null; renderBlocks(); }
+  else setCode(store.code[id] ?? (cur.m === 'shape' ? SHAPE_START : PHONE_START));
   drawLevels(); showBest(); $('next').hidden = true; paintMatch(null); $('match').textContent = '–';
   if (!ready) return;
   targetEl = render(cur.c, W, H, true);
@@ -5967,9 +6188,8 @@ function showBest() {
 
 async function run() {
   if (!ready || !cur) return;
-  const t = ++token, lv = cur, src = getCode(), [W, H] = SIZE[lv.m];
-  $('chars').textContent = `${src.length} karakter`;
-  try { store.code[lv.id] = src; save(); } catch (e) {}
+  const t = ++token, lv = cur, src = currentSrc(), [W, H] = sizeOf(lv);
+  if (lv.m !== 'block') { $('chars').textContent = `${src.length} karakter`; try { store.code[lv.id] = src; save(); } catch (e) {} }
   let root;
   try { root = render(src, W, H); $('err').textContent = ''; }
   catch (e) { $('err').textContent = e.message.replace(/^unknown: /, ''); return; }
@@ -5977,20 +6197,23 @@ async function run() {
   if (!targetPx[lv.id]) return;
   const px = await raster(root, W, H);
   if (t !== token) return;
-  const m = compare(px, targetPx[lv.id], lv.m === 'phone');
-  const st = starsOf(m);
+  const m = compare(px, targetPx[lv.id], tallOf(lv));
+  // Susun Blok: bintang baru dihitung kalau semua tempat sudah terisi
+  const full = lv.m !== 'block' || placed.every(v => v != null);
+  const st = full ? starsOf(m) : 0;
   $('match').textContent = (m >= 99.9 ? 100 : Math.floor(m * 10) / 10).toFixed(1) + '%';
   $('stars').textContent = '★'.repeat(st) + '☆'.repeat(3 - st);
-  paintMatch(m);
+  paintMatch(m, st);
   const score = scoreOf(m, minLen(src), minLen(lv.c));
   if (lv.m === 'shape') $('scoreLbl').textContent = `Bintang · skor ${score}`;
-  last = { id: lv.id, match: m, score, src };
+  last = { id: lv.id, match: full ? m : 0, score, src };
 }
 let last = null;
 async function submit() {
+  if (cur && cur.m === 'block' && placed.some(v => v == null)) { toast('Isi semua tempat kosong dulu, baru Submit'); return; }
   clearTimeout(timer);
   await run();
-  if (!last || last.id !== cur.id || last.src !== getCode() || $('err').textContent) {
+  if (!last || last.id !== cur.id || last.src !== currentSrc() || $('err').textContent) {
     $('bestLbl').textContent = 'Perbaiki error dulu'; return;
   }
   const { match: m, score } = last, b = store.best[cur.id];
@@ -6012,12 +6235,16 @@ function overlay() {
 }
 
 // ---------- Events ----------
-$('modes').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  mode = b.dataset.m;
-  [...$('modes').children].forEach(x => x.setAttribute('aria-pressed', x === b));
-  open(store.lastId[mode]);
-});
+function setMode(m) {
+  mode = m;
+  for (const g of [$('modes'), $('pModes')]) [...g.children].forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m));
+  if (!$('pmask').hidden) {
+    $('pTitle').textContent = 'Pilih level · ' + MODES[m];
+    $('pGrid').classList.toggle('phone', m === 'phone'); pTab = 'Semua';
+  }
+  open(store.lastId[m] || modeList(m)[0].id);
+}
+for (const g of ['modes', 'pModes']) $(g).addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
 $('pick').addEventListener('click', openPicker);
 $('prevLv').addEventListener('click', () => step(-1));
 $('nextLv').addEventListener('click', () => step(1));
@@ -6051,6 +6278,10 @@ onEdit = () => { $('chars').textContent = `${editor.state.doc.length} karakter`;
 $('fmt').addEventListener('click', format);
 $('submit').addEventListener('click', submit);
 $('reset').addEventListener('click', async () => {
+  if (cur.m === 'block') {
+    if (!await confirmBox('Kosongkan blok?', 'Semua blok yang sudah kamu pasang dikembalikan ke daftar. Skor terbaik tetap tersimpan.', 'Ya, kosongkan', true)) return;
+    placed = placed.map(() => null); selBlock = null; afterBlocks(); toast('Semua blok dikembalikan'); return;
+  }
   if (!await confirmBox('Reset kode?', 'Kode kamu di level ini akan diganti dengan kode awal. Skor terbaik tetap tersimpan.', 'Ya, reset', true)) return;
   setCode(cur.m === 'shape' ? SHAPE_START : PHONE_START); run(); toast('Kode dikembalikan ke awal');
 });
@@ -6060,7 +6291,10 @@ $('sol').querySelector('summary').addEventListener('click', async e => {
   e.preventDefault();
   if (await confirmBox('Lihat solusi?', 'Coba dulu sendiri biar makin jago. Kalau sudah mentok, solusi lengkapnya bisa dibuka di sini.', 'Lihat solusi')) $('sol').open = true;
 });
-$('useSol').addEventListener('click', () => { setCode(cur.c); run(); });
+$('useSol').addEventListener('click', () => {
+  if (cur.m === 'block') { placed = placed.map((_, i) => cur.bk.blocks.findIndex(b => b.a === i)); selBlock = null; afterBlocks(); return; }
+  setCode(cur.c); run();
+});
 $('next').addEventListener('click', () => {
   const list = modeList(cur.m); open(list[list.indexOf(cur) + 1].id);
 });

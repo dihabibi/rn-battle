@@ -4,12 +4,12 @@ Game latihan styling React Native ala CSSBattle. Tulis JSX + `StyleSheet.create`
 
 **▶ Main sekarang: https://dihabibi.github.io/rn-battle/**
 
-- 2 mode: **Bentuk** (400×300) dan **Layout HP** (360×640)
-- 200 level: 100 Bentuk + 100 Layout HP, masing-masing 34 Mudah, 33 Sedang, 33 Sulit
+- 3 mode: **Bentuk** (400×300), **Layout HP** (360×640), dan **Susun Blok** (tanpa ngetik: seret atau ketuk blok properti ke tempat kosong di kode)
+- 300 level: 100 per mode, masing-masing 34 Mudah, 33 Sedang, 33 Sulit. Di Susun Blok jumlah blok naik dari 1 sampai 8 sesuai level
 - Pemilih level dengan thumbnail, filter tingkat kesulitan, pencarian, dan progres
 - Editor ala VS Code: warna Dark+, garis indentasi, auto format (Prettier), auto close/rename tag
 - Skor kemiripan per piksel, Slide & Compare, Diff, progres tersimpan di browser
-- Responsif: tab Kode / Hasil / Target di HP, dua kolom di tablet, tiga kolom di desktop
+- Responsif: di HP header ringkas, editor mengisi layar, tab Kode / Hasil / Target; dua kolom di tablet, tiga kolom di desktop
 - Materi per soal, konfirmasi, toast, dan konfeti saat Submit
 
 Main langsung di https://dihabibi.github.io/rn-battle/ atau buka `index.html` di browser.
