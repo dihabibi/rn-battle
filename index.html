@@ -174,6 +174,7 @@ main[data-k=block] .ed{display:none}main[data-k=block] .blk{display:flex}
 main[data-k=block] #fmt,main[data-k=block] ~ .abar #abFmt{display:none}
 .pal{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;background:#252526;border-bottom:1px solid #333}
 .pal p{width:100%;margin:0;font:600 12px "Inter Tight",system-ui,sans-serif;color:#9da5b4}
+.chips{display:contents}
 .chipb{font:13px/1.3 "JetBrains Mono",ui-monospace,monospace;padding:8px 10px;min-height:38px;border-radius:8px;border:1px solid #3c3c3c;background:#2d2d30;color:#d4d4d4;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .chipb:hover{border-color:#61dafb88}
 .chipb[aria-pressed=true]{border-color:#61dafb;background:#094771;box-shadow:0 0 0 2px #61dafb55}
@@ -220,7 +221,10 @@ details .btn{margin:10px 14px}
   .vtabs{padding:0 8px 6px;gap:4px}.vtabs [data-v=code]{display:flex}.vtabs button{min-height:36px;font-size:14px}
   .dsk{display:none!important}
   .cm{min-height:0}#pnCode .ed{flex:1;min-height:0}.blk{min-height:0}
-  .pal{padding:10px 12px;gap:6px}.chipb{font-size:12px;padding:7px 9px;min-height:36px}.bcode{font-size:12.5px;padding:10px 12px}.slot{min-width:96px}
+  /* Susun Blok di HP: kode di atas, blok jadi dua baris di bawah yang digeser ke samping */
+  .pal{order:1;flex:none;display:block;padding:8px 0 10px;border-bottom:0;border-top:1px solid #333}.pal p{width:auto;padding:0 12px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pal .done{padding:0 12px}
+  .chips{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start;gap:6px;padding:2px 12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+  .chipb{font-size:12px;padding:7px 9px;min-height:40px;touch-action:pan-x}.bcode{font-size:12.5px;padding:10px 12px}.slot{min-width:96px}
   #pModes button{padding:6px 8px;font-size:13px}
   .cm .cm-editor{font-size:13px}
   #pnOut .ph{order:-2}#pnOut .stats{order:-1;padding-top:12px}#pnOut .stage{padding-top:0}
@@ -5962,9 +5966,11 @@ function renderBlocks() {
   if (!cur || cur.m !== 'block') return;
   const bk = cur.bk, used = new Set(placed.filter(v => v != null)), n = used.size;
   const left = bk.blocks.filter((_, i) => !used.has(i)).length;
-  $('pal').innerHTML = `<p>${selBlock != null ? 'Sekarang ketuk tempat kosong yang berwarna kuning' : 'Seret blok ke tempat kosong, atau ketuk blok lalu ketuk tempatnya'}</p>` +
-    bk.blocks.map((b, i) => `<button class="chipb${used.has(i) ? ' used' : ''}" data-b="${i}" aria-pressed="${selBlock === i}">${hl(b.t)}</button>`).join('') +
+  const sx = $('pal').querySelector('.chips')?.scrollLeft || 0;
+  $('pal').innerHTML = `<p>${selBlock != null ? narrow() ? 'Sekarang ketuk tempat yang berwarna kuning' : 'Sekarang ketuk tempat kosong yang berwarna kuning' : narrow() ? 'Ketuk blok, lalu ketuk tempatnya · geser ke samping' : 'Seret blok ke tempat kosong, atau ketuk blok lalu ketuk tempatnya'}</p><div class="chips">` +
+    bk.blocks.map((b, i) => `<button class="chipb${used.has(i) ? ' used' : ''}" data-b="${i}" aria-pressed="${selBlock === i}">${hl(b.t)}</button>`).join('') + '</div>' +
     (left === 0 ? '<span class="done">Semua blok terpakai</span>' : '');
+  $('pal').querySelector('.chips').scrollLeft = sx;
   $('bcode').innerHTML = bk.rows.map(r => r.ents
     ? `${esc(r.ind)}<span class="hl-p">${r.name}</span>: { ${r.ents.map(e => typeof e === 'string' ? hl(e) : slotHtml(e.slot)).join(', ')} },`
     : hl(r.t)).join('\n');
@@ -5998,18 +6004,33 @@ $('bcode').addEventListener('click', e => {
 $('blk').addEventListener('pointerdown', e => {
   const c = e.target.closest('.chipb, .slot.full'); if (!c || e.button > 0) return;
   const fromSlot = c.classList.contains('slot');
-  drag = { bi: fromSlot ? placed[+c.dataset.s] : +c.dataset.b, from: fromSlot ? +c.dataset.s : null, x: e.clientX, y: e.clientY, el: null };
+  drag = { bi: fromSlot ? placed[+c.dataset.s] : +c.dataset.b, from: fromSlot ? +c.dataset.s : null, x: e.clientX, y: e.clientY, el: null, swipe: !fromSlot && e.pointerType === 'touch' && narrow() };
 });
+// Kode ikut bergulir saat blok ditahan di dekat tepi atas atau bawahnya
+function dragScroll() {
+  if (!drag || !drag.el) return;
+  const c = $('bcode'), r = c.getBoundingClientRect(), y = drag.cy;
+  // Baru bergulir setelah jari diam sebentar di tepi, dan tidak kalau sudah tepat di atas sebuah tempat
+  const dir = y < r.top + 44 ? -1 : y > r.bottom - 44 && y < r.bottom ? 1 : 0;
+  if (!dir || c.querySelector('.slot.hover')) drag.edge = 0;
+  else if (!drag.edge) drag.edge = performance.now();
+  else if (performance.now() - drag.edge > 300) c.scrollTop += dir * 5;
+  requestAnimationFrame(dragScroll);
+}
 addEventListener('pointermove', e => {
   if (!drag) return;
   if (!drag.el) {
     if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    // Di HP, gerakan ke samping menggeser daftar blok; gerakan ke atas mengangkat blok
+    if (drag.swipe && Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y)) { drag = null; return; }
     drag.el = document.createElement('div'); drag.el.className = 'chipb ghost';
     drag.el.innerHTML = hl(cur.bk.blocks[drag.bi].t); document.body.appendChild(drag.el);
     selBlock = null;
     for (const sl of $('bcode').querySelectorAll('.slot')) sl.classList.add('want');
+    requestAnimationFrame(dragScroll);
   }
   e.preventDefault();
+  drag.cy = e.clientY;
   drag.el.style.left = e.clientX + 'px'; drag.el.style.top = e.clientY + 'px';
   const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot');
   for (const sl of $('bcode').querySelectorAll('.slot.hover')) if (sl !== over) sl.classList.remove('hover');
@@ -6025,7 +6046,7 @@ addEventListener('pointerup', e => {
   else if (d.from != null) { placed[d.from] = null; afterBlocks(); }
   else renderBlocks();
 });
-addEventListener('pointercancel', () => { if (drag && drag.el) drag.el.remove(); drag = null; renderBlocks(); });
+addEventListener('pointercancel', () => { const d = drag; drag = null; if (d && d.el) { d.el.remove(); renderBlocks(); } });
 
 // ---------- State ----------
 const KEY = 'rnbattle:v1';
